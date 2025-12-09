@@ -1,11 +1,9 @@
-version: "3"
+version: "3.8"
 
 services:
   backend:
     image: frappe/erpnext:v15
-    deploy:
-      restart_policy:
-        condition: on-failure
+    restart: on-failure
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
@@ -22,9 +20,7 @@ services:
 
   frontend:
     image: frappe/erpnext:v15
-    deploy:
-      restart_policy:
-        condition: on-failure
+    restart: on-failure
     command:
       - nginx-entrypoint
     environment:
@@ -46,18 +42,16 @@ services:
 
   db:
     image: mariadb:10.6
+    restart: on-failure
     healthcheck:
-      test: mysqladmin ping -h localhost --password=admin
-      interval: 1s
-      retries: 20
-    deploy:
-      restart_policy:
-        condition: on-failure
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "--password=admin" ]
+      interval: 5s
+      retries: 5
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
-      - --skip-innodb-read-only-compressed # specific for MariaDB 10.6+
+      - --skip-innodb-read-only-compressed
     environment:
       - MYSQL_ROOT_PASSWORD=admin
       - MYSQL_DATABASE=erpnext
@@ -68,17 +62,13 @@ services:
 
   redis:
     image: redis:6.2-alpine
-    deploy:
-      restart_policy:
-        condition: on-failure
+    restart: on-failure
     volumes:
       - redis-data:/data
 
   queue-short:
     image: frappe/erpnext:v15
-    deploy:
-      restart_policy:
-        condition: on-failure
+    restart: on-failure
     command:
       - bench
       - worker
@@ -94,9 +84,7 @@ services:
 
   queue-long:
     image: frappe/erpnext:v15
-    deploy:
-      restart_policy:
-        condition: on-failure
+    restart: on-failure
     command:
       - bench
       - worker
@@ -112,9 +100,7 @@ services:
 
   scheduler:
     image: frappe/erpnext:v15
-    deploy:
-      restart_policy:
-        condition: on-failure
+    restart: on-failure
     command:
       - bench
       - schedule
