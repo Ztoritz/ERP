@@ -1,4 +1,4 @@
-version: "3.8"
+version: "3"
 
 services:
   backend:
@@ -44,8 +44,7 @@ services:
     image: mariadb:10.6
     restart: on-failure
     healthcheck:
-      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "--password=admin" ]
-      interval: 5s
+      test: mysqladmin ping -h localhost --password=admin
       retries: 5
     command:
       - --character-set-server=utf8mb4
