@@ -1,0 +1,22 @@
+# ERPNext
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.log
+*.pot
+*.swp
+.DS_Store
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Data
+mysql-data/
+redis-data/
+sites/
+logs/
+
+# Report
+Deploy ERPNext on Coolify via Docker.odt
